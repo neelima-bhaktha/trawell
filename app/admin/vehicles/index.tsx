@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { db } from '../../../config/firebase';
 import { collection, query, onSnapshot, doc, deleteDoc } from 'firebase/firestore';
 import { useRouter } from 'expo-router';
+import { BackButton } from '../../../components/BackButton';
 
 export default function ManageVehiclesScreen() {
   const [vehicles, setVehicles] = useState<any[]>([]);
@@ -54,13 +55,11 @@ export default function ManageVehiclesScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-slate-900">
-      <View className="flex-1 px-6 pt-4">
-        <View className="flex-row justify-between items-center mb-6">
-        <Text className="text-3xl font-bold text-white">Fleet Vehicles</Text>
-        <TouchableOpacity onPress={() => router.back()} className="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700">
-          <Text className="text-slate-300 font-bold">Back</Text>
-        </TouchableOpacity>
-      </View>
+      <View className="flex-1 px-6 pt-8">
+        <View className="flex-row items-center mb-6">
+          <BackButton />
+          <Text className="text-3xl font-bold text-white">Fleet Vehicles</Text>
+        </View>
 
       <TouchableOpacity 
         className="bg-emerald-600 p-4 rounded-xl mb-6 items-center"

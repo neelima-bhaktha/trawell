@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, onSnapshot } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
+import { registerForPushNotificationsAsync } from '../services/notifications';
 
 interface AuthContextType {
   user: User | null;
@@ -42,6 +43,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
       if (firebaseUser) {
         setUser(firebaseUser);
+        registerForPushNotificationsAsync(firebaseUser.uid).catch(() => {});
         
         // Listen to user document in real-time
         unsubscribeUser = onSnapshot(doc(db, 'users', firebaseUser.uid), (userDoc) => {
